@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. The past, and other programs | Athena</title>
+<meta name="description" content="How years of a person&#x27;s past come in from the exports companies will give them and from other programs&#x27; own files, how a thing is named so that reading it twice leaves one copy, what deleting means when an export will state the thing again, and how one person is joined across sources without joining two.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f3a5f' stroke-width='2'%3E%3Ccircle cx='9' cy='12' r='6'/%3E%3Ccircle cx='15' cy='12' r='6' fill='%231f3a5f' fill-opacity='0.18'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="masthead"><div class="masthead-inner">
+<a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" fill="currentColor" fill-opacity="0.18"/></svg>Athena</a>
+<nav aria-label="Site"><a href="index.html" class="hide-sm">Product</a><a href="book.html" aria-current="page">The book</a><a href="deploy.html" class="go">Run your own</a></nav>
+</div></header>
+<div class="frame"><aside class="rail"><div class="rail-inner"><h2>In this chapter</h2><ol><li><a href="#problem"><span class="n">9.1</span>The problem: a record with no past</a></li><li><a href="#two-ways"><span class="n">9.2</span>Two ways in</a></li><li><a href="#identity"><span class="n">9.3</span>Naming a thing so that it lands once</a></li><li><a href="#erase"><span class="n">9.4</span>Deleting what will be stated again</a></li><li><a href="#rules"><span class="n">9.5</span>The same rules on the way in</a></li><li><a href="#whose"><span class="n">9.6</span>Whose words, again</a></li><li><a href="#people"><span class="n">9.7</span>One person, many handles</a></li><li><a href="#day"><span class="n">9.8</span>A day as a file</a></li><li><a href="#agent"><span class="n">9.9</span>What changes for the agent</a></li><li><a href="#not"><span class="n">9.10</span>What was not copied</a></li></ol><div class="book"><h2>The book</h2><ol><li><a href="what-a-user-model-is.html"><span class="n">1</span>What a portable user model is</a></li><li><a href="capture.html"><span class="n">2</span>Capture: what a computer will tell you about its owner</a></li><li><a href="privacy-held-by-code.html"><span class="n">3</span>Privacy rules held by code</a></li><li><a href="whose-words.html"><span class="n">4</span>Whose words are whose</a></li><li><a href="search-and-memory.html"><span class="n">5</span>Search, and a memory that is kept up</a></li><li><a href="serving.html"><span class="n">6</span>Serving: keys, rooms and a log</a></li><li><a href="the-owners-page.html"><span class="n">7</span>The owner&#x27;s page, and agents that start a command</a></li><li><a href="mail-and-calendar.html"><span class="n">8</span>Mail and calendar: reading an account without holding its keys</a></li><li class="here"><a href="the-past.html"><span class="n">9</span>The past, and other programs</a></li><li><a href="measuring.html"><span class="n">10</span>Measuring it</a></li><li><a href="what-is-built.html"><span class="n">11</span>What is built</a></li></ol></div></div></aside>
+<main><article class="text">
+<header class="opener">
+<div class="part">Part III · Use</div>
+<div class="chno">Chapter 9</div>
+<h1>The past, and other programs</h1>
+<p class="lede">How years of a person's past come in from the exports companies will give them and from other programs' own files, how a thing is named so that reading it twice leaves one copy, what deleting means when an export will state the thing again, and how one person is joined across sources without joining two.</p>
+</header>
+<div class="box objectives"><div class="label">After this chapter you should be able to</div>
+<ul>
+<li>Bring years of a person's past into a record that only began last week, from the exports companies will give them.</li>
+<li>Name a thing so that reading it twice, from two places, in either order, leaves one copy.</li>
+<li>Say what it means to delete something that an export will state again tomorrow.</li>
+<li>Join the same person across mail, a calendar, an address book and a chat, without ever joining two people.</li>
+<li>Read a rival's open-source work for its design and say plainly what was taken.</li>
+</ul></div>
+
+<h2 id="problem"><span class="n">9.1</span>The problem: a record with no past</h2>
+<p>A recorder (<a href="capture.html">Chapter 2</a>) knows nothing from before it was installed. Yet most of what an agent wants to know about a person is older than that: who they have written to for years, what they asked a model last spring, where they have been. That past exists. It sits with the companies whose products the person used, and the law in many places makes those companies hand it over as a file when asked.</p>
+<p>On 30 November 2026 the author read Lifestream, an open-source record of one life for the Mac, to learn how it does this. Its formats, its rules and several of its traps are used in this chapter, and are credited where they appear. What Athena took, what it did differently and what it left are listed in the project's <code>docs/lifestream.md</code>.</p>
+
+<h2 id="two-ways"><span class="n">9.2</span>Two ways in</h2>
+<div class="tablewrap"><table>
+<caption><b>Table 9.1.</b> Where the past, and the present outside the recorder's view, can be read from.</caption>
+<thead><tr><th>Way in</th><th>Examples</th><th>How often</th><th>What it asks of the owner</th></tr></thead>
+<tbody>
+<tr><th>Another program's own file on this machine</th><td>The browser's history; a coding agent's transcripts</td><td>Every ten minutes</td><td>Switching it on, once</td></tr>
+<tr><th>An export the company makes</th><td>Google Takeout, ChatGPT, Claude, Spotify, Maps Timeline, a WhatsApp chat</td><td>When the owner asks for one</td><td>Asking, waiting, and handing the file over</td></tr>
+</tbody></table></div>
+<p>The first is live and cheap. The second reaches back years and is always out of date by the time it arrives. A program that signs in to a service and fetches (<a href="mail-and-calendar.html">Chapter 8</a>) is a third way, and the only one that is both live and complete, at the price of holding a key.</p>
+
+<h2 id="identity"><span class="n">9.3</span>Naming a thing so that it lands once</h2>
+<p>What the recorder writes is seen once. What comes from elsewhere is stated again and again: a history file read every ten minutes, the same export handed over twice, a newer export that holds everything the older one held. If each reading simply wrote what it found, the folder would fill with copies.</p>
+<div class="box definition"><div class="label">Definition</div>
+<dl class="terms">
+<dt>Source</dt><dd>One copy of one account's data: the product, the account and the copy, as in <code>chrome:Default:this-pc</code> or <code>chatgpt:user-1:export</code>.</dd>
+<dt>Key</dt><dd>The thing's own name inside its source: a message's id, a visit's id. Never the time it was read.</dd>
+<dt>Version</dt><dd>The hash of the thing's content, written one way only: keys sorted, no spaces. Equal content has equal bytes and so an equal hash.</dd>
+</dl></div>
+<p>A small ledger holds, for each account, kind and key, the version held and when the source said so. Four rules follow, each a test: <span class="g v">Verified</span></p>
+<ul>
+<li>The same thing stated again writes nothing.</li>
+<li>A changed thing replaces what was held. The newest statement wins, by when the source made it, not by when it arrived: an old export handed over after a new one changes nothing.</li>
+<li>A thing missing from a later reading is not treated as deleted. An export of the last year says nothing about the year before.</li>
+<li>Some things have no id. Their key is a hash of what they are. Google's activity export writes some entries twice, a fraction of a second apart, so the time in that hash is cut to the second.</li>
+</ul>
+<div class="box caution"><div class="label">A trap this found</div>
+<p>The ledger and the files are written separately. A reading that is killed between the two leaves lines the ledger does not know, and the next reading would write them again. Athena had been bitten by exactly this with mail. The repair is a daily pass that empties any line of these kinds that the ledger does not hold.</p></div>
+
+<h2 id="erase"><span class="n">9.4</span>Deleting what will be stated again</h2>
+<p>Deleting a line is not enough when tomorrow's reading of the same history file will state the same visit. So an erasure is kept: the account, the kind and the key, with no content. A thing whose name is in that list is refused whenever it is stated, from any copy of that account. This is Lifestream's rule and it is the right one: "delete" must mean the owner never sees the thing again.</p>
+
+<h2 id="rules"><span class="n">9.5</span>The same rules on the way in</h2>
+<p>Lifestream copies every field of everything and hides personal details when an answer leaves. Athena already had rules that keep a bank's page or a one-time code out of the recorder (<a href="privacy-held-by-code.html">Chapter 3</a>), and every reader in this chapter goes through them: a visit to a never-record site is not written, a bank's mail in a Takeout is not written, a key typed into a chat with a model is removed. On this PC's own browser history, about one visit in twenty was left out this way. <span class="g v">Verified</span></p>
+<p>The cost is real. The folder is not a complete copy of the source, and an owner who relaxes a rule must hand the export over again. The gain is that a thing never written cannot be searched, leaked or demanded.</p>
+
+<h2 id="whose"><span class="n">9.6</span>Whose words, again</h2>
+<p>A conversation with a model has two voices, and only one is the owner's. The owner's prompt is their own words. The model's answer is a model's claim: it says nothing about the owner except that they were told it, and it is served inside <code>quoted_text</code> like any other text somebody else wrote (<a href="whose-words.html">Chapter 4</a>). A coding agent's transcript is harder, because most of its lines were written by neither: tool calls, their output, notices a program injected. Only what the owner typed and what the model said to them is kept. On this PC that was a small part of what those files hold.</p>
+
+<h2 id="people"><span class="n">9.7</span>One person, many handles</h2>
+<p>The same person is an address in mail, another address at home, a number in a chat and a name on a meeting. Joining them is the most useful thing a record can do and the easiest to get wrong, because a wrong join tells an agent that two people are one.</p>
+<p>The rule, Lifestream's: a person is a set of handles, and two handles are one person only when something states it. One contact card lists both. Or the owner said so. A name never joins. Two cards called by one name stay two people, and each entry says the other exists. A chat export gives only the name the owner saved, with no number; it is attached to a person only when exactly one person goes by that name.</p>
+
+<h2 id="day"><span class="n">9.8</span>A day as a file</h2>
+<p>Each day is also written as one text file: a line for each thing, in time order, runs of one conversation gathered under its name. Its last section, Coverage, says for each kind of line where it is read from and how far that source had been read: through the day, into it, or not at all. Without it an agent cannot tell a quiet afternoon from a browser whose history was last read at noon.</p>
+
+<h2 id="agent"><span class="n">9.9</span>What changes for the agent</h2>
+<ul>
+<li><b>Counting.</b> A model asked "how many" will add up search results, which are a sample. A <code>count</code> tool answers from the records, and says which days it holds: outside them the answer is "the record does not reach", not zero.</li>
+<li><b>Limits.</b> A client can be held to the past thirty days. The limit sits below every tool, in the one place records are read, so a new tool cannot forget it.</li>
+<li><b>Asking.</b> A client can ask the owner for a scope, with one line of reason, for some hours. Only the owner's answer on their own machine grants it. After two refusals it cannot ask again.</li>
+<li><b>Hiding.</b> For a client that sends what it reads to a model elsewhere, addresses and numbers can be replaced with placeholders, and names too. The same placeholder stands for the same thing every time, and the client can pass one back to a tool. Names are hidden only where the record knows them as names.</li>
+</ul>
+
+<h2 id="not"><span class="n">9.10</span>What was not copied</h2>
+<p>Lifestream encrypts its folder with a key of its own and a recovery key. On 30 November Athena did not, on the argument that this PC's disk is already encrypted by Windows. That argument holds for one PC and fails for a program other people install, so it was built the next day: a line of an appended file sealed on its own, an encrypted build of SQLite for the index, and a data key wrapped once by Windows and once by a recovery key the owner writes down. Lifestream also has a phone app, photos and sound. None of those is here.</p>
+
+<div class="box summary"><div class="label">Summary</div>
+<ul>
+<li>The past is in exports; the present outside the screen is in other programs' own files.</li>
+<li>Name a thing by its source, its own key and the hash of its content, and reading it twice costs nothing.</li>
+<li>An erasure is a name kept so that the thing can be refused.</li>
+<li>Apply the never-record rules on the way in, and say what that costs.</li>
+<li>Join people by what a card or the owner states, never by a name.</li>
+<li>Read good work, take what fits, and say what you took.</li>
+</ul></div>
+
+<div class="box exercises"><div class="label">Exercises</div>
+<ol>
+<li>A message is edited after it was exported. A later export states the edited text. What is held after each import, in either order?</li>
+<li>The owner erases a visit, then decides they want their history back. What would you offer, and what must it not do silently?</li>
+<li>Two contact cards carry the same phone number and different names. Is that one person? What would you show the owner?</li>
+<li>Hard, open: a name that appears only in the body of a message is not known to be a name, so it is not hidden. Propose a way to find it that runs on the owner's machine, and a way to measure what it misses.</li>
+</ol></div>
+
+<nav class="pager" aria-label="Chapters"><a href="mail-and-calendar.html"><span class="dir">Previous</span>8. Mail and calendar: reading an account without holding its keys</a><a class="next" href="measuring.html"><span class="dir">Next</span>10. Measuring it</a></nav>
+</article></main></div>
+<footer><div>
+<p>Every factual claim on this site carries an evidence grade, and anything not yet run is marked as such.</p>
+<nav aria-label="Footer"><a href="book.html">The book</a><a href="what-is-built.html">What is built</a><a href="deploy.html">Run your own</a><a href="evidence.html">How to read the evidence</a><a href="privacy.html">Privacy</a></nav>
+</div></footer>
+</body>
+</html>
